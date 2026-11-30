@@ -1,10 +1,20 @@
 pipeline {
-	agent any
-	stages {
-	  stage('Hello') {
-		steps {
-		  echo 'Hello World!'
-		}
-	  }
+    agent any
+    stages {
+        stage('Hello') {
+            steps {
+                echo 'Hello World!'
+            }
+        }
+        stage('Build BE') {
+            steps {
+                sh 'docker build -t banking-be:${BUILD_NUMBER} bankingapp/backend'
+            }
+        }
+        stage('Build FE') {
+            steps {
+                sh 'docker build -t banking-fe:${BUILD_NUMBER} bankingapp/frontend'
+            }
+        }
     }
 }
