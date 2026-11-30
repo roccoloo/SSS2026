@@ -7,8 +7,8 @@ WORKDIR /app
 COPY --from=source /src/frontend/package* ./
 RUN npm ci
 COPY --from=source /src/frontend/ .
-ARG APIT_URL=/api
-RUN sed -i "s#http://127.0.0.1:8000#{API_URL}#" src/app/core/services/bank.services.ts
+ARG API_URL=/api
+RUN sed -i "s#http://127.0.0.1:8000#${API_URL}#" src/app/core/services/bank.services.ts
 RUN npm run build
 
 FROM nginx:alpine
