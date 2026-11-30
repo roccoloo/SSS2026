@@ -1,0 +1,14 @@
+services:
+  banking-be:
+    image: banking-be:2.0
+
+  banking-fe:
+    image: banking-fe:2.2
+
+  banking-proxy:
+    image: banking-proxy:1.1
+    ports:
+      - "8088:80"
+    depends_on:
+      - banking-be
+      - banking-fe
